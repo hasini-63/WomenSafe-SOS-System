@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WomenSafe - Send SOS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WomenSafe</h1>
+            <p class="tagline">Send SOS Alert</p>
+        </header>
+        
+        <main>
+            <div id="initialView" class="fade-in">
+                <div class="alert-box">
+                    <h2>Emergency SOS</h2>
+                    <p>Press the button below to send an SOS alert to nearby volunteers. Your location will be shared in real-time.</p>
+                    <button id="sosButton" class="btn btn-danger">SOS</button>
+                </div>
+            </div>
+            
+            <div id="sosActiveView" style="display: none;">
+                <div class="alert-box">
+                    <h2>SOS Alert Active <span class="status-badge status-active">LIVE</span></h2>
+                    <p>Your SOS alert has been sent to nearby volunteers. Help is on the way!</p>
+                    <p>Volunteers will be able to see your location and come to assist you.</p>
+                    
+                    <div class="map-container">
+                        <div id="map"></div>
+                    </div>
+                    
+                    <div id="volunteersContainer" class="volunteer-list">
+                        <h3>Volunteers Responding</h3>
+                        <div id="volunteersList">
+                            <!-- Volunteers will be added here dynamically -->
+                            <p id="noVolunteers">Waiting for volunteers to respond...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="message-input">
+                        <input type="text" id="messageInput" placeholder="Type a message for the volunteers...">
+                        <button id="sendMessageBtn" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button id="foundPersonBtn" class="btn btn-success">
+                            <i class="fas fa-check-circle"></i> I've been helped
+                        </button>
+                        <a href="index.html" class="btn btn-warning">
+                            <i class="fas fa-times"></i> Cancel SOS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 WomenSafe. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Audio for notifications -->
+    <audio id="notificationSound" src="alert.mp3"></audio>
+    
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="script-common.js"></script>
+    <script src="script-sender.js"></script>
+</body>
+</html>

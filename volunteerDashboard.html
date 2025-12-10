@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WomenSafe - Volunteer Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WomenSafe</h1>
+            <p class="tagline">Volunteer Dashboard</p>
+        </header>
+        
+        <main>
+            <div id="dashboardView">
+                <div class="alert-box">
+                    <div class="dashboard-header">
+                        <h2>Welcome, <span id="volunteerNameDisplay">Volunteer</span>!</h2>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <i class="fas fa-bell"></i>
+                                <span id="alertsCount">0</span> Alerts Today
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span id="acceptedCount">0</span> Accepted
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="activeAlertsSection">
+                        <h3>Active Alerts</h3>
+                        <div id="activeAlertsList">
+                            <!-- Alerts will be added here dynamically -->
+                            <p id="noActiveAlerts">No active alerts at the moment. Check back later.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="alertDetails" style="display: none;">
+                        <div class="alert-details-header">
+                            <button id="backToAlerts" class="btn btn-small">
+                                <i class="fas fa-arrow-left"></i> Back to Alerts
+                            </button>
+                            <h3>Alert Details</h3>
+                        </div>
+                        
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
+                        
+                        <div class="alert-info">
+                            <p id="alertMessage">No message provided.</p>
+                            <p class="alert-time" id="alertTime">Just now</p>
+                        </div>
+                        
+                        <div id="alertActions" class="buttons">
+                            <button id="acceptAlertBtn" class="btn btn-success">
+                                <i class="fas fa-check"></i> Accept Alert
+                            </button>
+                            <button id="rejectAlertBtn" class="btn btn-warning">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                        
+                        <div id="acceptedView" style="display: none;">
+                            <div class="volunteer-list">
+                                <h4>Other Volunteers Responding</h4>
+                                <div id="otherVolunteersList">
+                                    <!-- Other volunteers will be added here -->
+                                    <p>No other volunteers have responded yet.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="message-input">
+                                <input type="text" id="volunteerMessageInput" placeholder="Type a message...">
+                                <button id="sendVolunteerMessageBtn" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send
+                                </button>
+                            </div>
+                            
+                            <div class="buttons">
+                                <button id="foundPersonBtn" class="btn btn-success">
+                                    <i class="fas fa-check-circle"></i> Person Found
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 WomenSafe. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Audio for notifications -->
+    <audio id="notificationSound" src="alert.mp3"></audio>
+    
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+    <script src="script-common.js"></script>
+    <script src="script-volunteer-dashboard.js"></script>
+</body>
+</html>
